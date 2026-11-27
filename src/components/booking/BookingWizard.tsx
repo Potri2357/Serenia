@@ -75,7 +75,7 @@ function generateIcsContent(booking: BookingRecord): string {
     `DTSTART:${toIcsDate(booking.startUtc)}`,
     `DTEND:${toIcsDate(booking.endUtc)}`,
     `SUMMARY:Serenia Reiki: ${booking.serviceName}`,
-    `DESCRIPTION:Reference ${booking.reference}. Complementary Reiki session with Anaya Sundaram.`,
+    `DESCRIPTION:Reference ${booking.reference}. Complementary Reiki session with Dr. Merlet Mershisha.`,
     booking.mode === "in_person"
       ? "LOCATION:Serenia Reiki Sanctuary, 14 2nd Crescent Park Rd, Adyar, Chennai"
       : "LOCATION:Online Distance Session (Link sent upon confirmation)",
@@ -994,7 +994,7 @@ export function BookingWizard({ services }: { services: Service[] }) {
                 href={`https://wa.me/${
                   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919840012345"
                 }?text=${encodeURIComponent(
-                  `Namaste Anaya, I just submitted booking request ${confirmedBooking.reference} for ${confirmedBooking.serviceName}.`
+                  `Namaste Dr. Merlet, I just submitted booking request ${confirmedBooking.reference} for ${confirmedBooking.serviceName}.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/site/ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Reach out to Anaya Sundaram at Serenia Reiki Sanctuary in Adyar, Chennai.",
+    "Reach out to Dr. Merlet Mershisha at Serenia Reiki Sanctuary in Adyar, Chennai.",
 };
 
 export default async function ContactPage({

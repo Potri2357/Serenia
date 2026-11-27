@@ -20,7 +20,7 @@ export default function BookPage() {
             Request a Reiki Session
           </h1>
           <p className="text-base sm:text-lg text-muted leading-relaxed">
-            Choose your session and preferred time. Anaya reviews and confirms every request personally by email and WhatsApp.
+            Choose your session and preferred time. Dr. Merlet reviews and confirms every request personally by email and WhatsApp.
           </p>
         </div>
 

@@ -11,7 +11,7 @@ export default function TermsPage() {
       <p className="text-sm text-muted">Last updated: 27 November 2026</p>
       <div className="space-y-4 text-base leading-relaxed text-ink/90">
         <p>
-          All sessions at Serenia Reiki Sanctuary are offered by appointment. Submitting a booking request in Version 1 reserves your preferred slot for personal confirmation by Anaya Sundaram.
+          All sessions at Serenia Reiki Sanctuary are offered by appointment. Submitting a booking request in Version 1 reserves your preferred slot for personal confirmation by Dr. Merlet Mershisha.
         </p>
         <p>
           Clients are asked to arrive 5 minutes before in-person appointments in Adyar, Chennai, or join the video link on time for distance sessions.

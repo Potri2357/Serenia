@@ -214,15 +214,15 @@ export const dictionaries: Record<Locale, Dictionary> = {
         hold: "Rest softly · 4s",
         exhale: "Let your shoulders drop · 6s",
       },
-      aboutTitle: "Meet Anaya Sundaram",
+      aboutTitle: "Meet Dr. Merlet Mershisha",
       aboutBody:
-        "Certified Usui Reiki Master Teacher with over 9 years of gentle, grounded practice in Chennai. Anaya bridges traditional Japanese Reiki lineage with a calm, modern understanding of stress and nervous-system rest.",
+        "Founded in 2026 in Chennai by Dr. Merlet Mershisha, Certified Usui Reiki Master Teacher. Serenia bridges traditional Japanese Reiki lineage with a calm, grounded understanding of stress and nervous-system rest.",
       aboutHighlights: [
-        "9+ years in practice",
-        "1,200+ sessions held",
-        "English · தமிழ் · हिन्दी",
+        "Founded in 2026 · Chennai",
+        "Usui Shiki Ryoho Master",
+        "In-person & Distance Care",
       ],
-      aboutCta: "Read Anaya's story",
+      aboutCta: "Read Dr. Merlet's story",
       coursesTitle: "Learn Reiki in small cohorts",
       coursesSubtitle:
         "Intimate weekend trainings in Adyar, Chennai for self-healing and practitioner certification.",
@@ -237,7 +237,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       packagesTitle: "Care plans & continuity",
       packagesSubtitle:
         "Deep rest often unfolds across three to five sessions. Multi-session packs are available on request during your visit.",
-      packagesNote: "Online package checkout arrives in V2 — ask Anaya in your booking request.",
+      packagesNote: "Online package checkout arrives in V2 — ask Dr. Merlet in your booking request.",
       faqTitle: "Common questions",
       viewAllFaq: "View all FAQs",
       newsletterTitle: "Quiet notes on rest & energy",
@@ -250,7 +250,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     booking: {
       title: "Request a Reiki Session",
       subtitle:
-        "Choose your session and preferred time. Anaya reviews and confirms every V1 request personally by email and WhatsApp.",
+        "Choose your session and preferred time. Dr. Merlet reviews and confirms every V1 request personally by email and WhatsApp.",
       steps: ["Service", "Date & Time", "Your Details", "Review", "Confirmed"],
       selectService: "Choose a session",
       selectDateTime: "Pick a date & time",
@@ -267,9 +267,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
       consentLabel:
         "I understand Reiki is a complementary wellness practice and not a substitute for medical diagnosis or treatment.",
       disclaimerNotice:
-        "Payment is not collected online in V1. Once Anaya confirms your slot, you will receive UPI or card payment details by email.",
+        "Payment is not collected online in V1. Once Dr. Merlet confirms your slot, you will receive UPI or card payment details by email.",
       addToCalendar: "Download Calendar (.ics)",
-      whatsappShare: "Message Anaya on WhatsApp",
+      whatsappShare: "Message Dr. Merlet on WhatsApp",
       aftercareTitle: "Before your session",
       bookAnother: "Book another session",
     },
@@ -285,7 +285,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       sendButton: "Send Enquiry",
       successTitle: "Enquiry received",
       successBody:
-        "Thank you for writing. We have sent a copy to your inbox and Anaya will respond within 24 hours.",
+        "Thank you for writing. We have sent a copy to your inbox and Dr. Merlet will respond within 24 hours.",
     },
     footer: {
       tagline:
@@ -305,7 +305,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       bookNow: "Book Now",
       learnMore: "Learn more",
       readArticle: "Read article",
-      whatsappPrefill: "Namaste Anaya, I would like to enquire about a Reiki session at Serenia.",
+      whatsappPrefill: "Namaste Dr. Merlet, I would like to enquire about a Reiki session at Serenia.",
       whatsappFloatLabel: "Chat on WhatsApp",
       cookieText:
         "We use privacy-friendly cookies only to remember your language and, if you allow, understand how visitors use Serenia.",

@@ -40,7 +40,7 @@ export default function FaqPage() {
       <div className="rounded-[24px] border border-border bg-lavender-soft/60 p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl text-ink">Still have a question?</h2>
-          <p className="text-sm text-muted">Write to Anaya directly or message on WhatsApp.</p>
+          <p className="text-sm text-muted">Write to Dr. Merlet directly or message on WhatsApp.</p>
         </div>
         <Link
           href="/contact"

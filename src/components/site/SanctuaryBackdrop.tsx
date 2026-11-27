@@ -5,149 +5,18 @@ import Image from "next/image";
 import * as THREE from "three";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 
-function createMeditationSymbolTexture(): THREE.CanvasTexture {
-  const size = 768;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-
-  if (ctx) {
-    const cx = size / 2;
-    const cy = size / 2 + 16;
-
-    // Soft outer halo glow behind meditation symbol
-    const halo = ctx.createRadialGradient(cx, cy - 28, 30, cx, cy - 28, 340);
-    halo.addColorStop(0, "rgba(217, 205, 240, 0.62)");
-    halo.addColorStop(0.55, "rgba(246, 211, 222, 0.28)");
-    halo.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(cx, cy - 28, 340, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Outer sacred circle arc
-    ctx.strokeStyle = "rgba(94, 71, 154, 0.34)";
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.arc(cx, cy - 12, 290, 0.22 * Math.PI, 0.78 * Math.PI, true);
-    ctx.stroke();
-
-    // Lotus petals framing the meditating person
-    const drawPetal = (
-      angle: number,
-      len: number,
-      wid: number,
-      fill: string,
-      stroke: string
-    ) => {
-      ctx.save();
-      ctx.translate(cx, cy + 125);
-      ctx.rotate(angle);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(-wid, -len * 0.4, -wid * 0.7, -len * 0.85, 0, -len);
-      ctx.bezierCurveTo(wid * 0.7, -len * 0.85, wid, -len * 0.4, 0, 0);
-      ctx.fillStyle = fill;
-      ctx.fill();
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-      ctx.restore();
-    };
-
-    drawPetal(-0.66, 225, 62, "rgba(207, 234, 223, 0.42)", "rgba(63, 143, 107, 0.28)");
-    drawPetal(0.66, 225, 62, "rgba(207, 234, 223, 0.42)", "rgba(63, 143, 107, 0.28)");
-    drawPetal(-0.34, 265, 74, "rgba(246, 211, 222, 0.52)", "rgba(176, 68, 106, 0.26)");
-    drawPetal(0.34, 265, 74, "rgba(246, 211, 222, 0.52)", "rgba(176, 68, 106, 0.26)");
-    drawPetal(0, 300, 86, "rgba(217, 205, 240, 0.58)", "rgba(94, 71, 154, 0.34)");
-
-    // Prominent, graceful meditating person in lotus posture
-    ctx.save();
-    ctx.strokeStyle = "rgba(94, 71, 154, 0.72)";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-    ctx.lineWidth = 7;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    // Soft crown halo behind head
-    const headHalo = ctx.createRadialGradient(cx, cy - 122, 8, cx, cy - 122, 68);
-    headHalo.addColorStop(0, "rgba(251, 220, 203, 0.7)");
-    headHalo.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = headHalo;
-    ctx.beginPath();
-    ctx.arc(cx, cy - 122, 68, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Head
-    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-    ctx.beginPath();
-    ctx.arc(cx, cy - 122, 34, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Shoulders, serene torso, arms & wide crossed lotus legs
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - 80);
-    ctx.bezierCurveTo(cx - 72, cy - 72, cx - 96, cy + 4, cx - 152, cy + 56);
-    ctx.bezierCurveTo(cx - 176, cy + 78, cx - 134, cy + 108, cx - 56, cy + 90);
-    ctx.quadraticCurveTo(cx, cy + 72, cx + 56, cy + 90);
-    ctx.bezierCurveTo(cx + 134, cy + 108, cx + 176, cy + 78, cx + 152, cy + 56);
-    ctx.bezierCurveTo(cx + 96, cy + 4, cx + 72, cy - 72, cx, cy - 80);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Arms & Dhyana mudra hands resting in lap
-    ctx.beginPath();
-    ctx.moveTo(cx - 64, cy - 34);
-    ctx.quadraticCurveTo(cx - 76, cy + 28, cx - 32, cy + 44);
-    ctx.quadraticCurveTo(cx, cy + 56, cx + 32, cy + 44);
-    ctx.quadraticCurveTo(cx + 76, cy + 28, cx + 64, cy - 34);
-    ctx.stroke();
-    ctx.restore();
-
-    // 7 aligned chakra energy points along the center spine
-    const chakraColors = [
-      "rgba(168, 143, 216, 0.85)", // Crown
-      "rgba(125, 102, 184, 0.85)", // Third eye
-      "rgba(138, 211, 180, 0.85)", // Throat
-      "rgba(63, 143, 107, 0.88)",  // Heart
-      "rgba(244, 186, 152, 0.9)",  // Solar plexus
-      "rgba(238, 168, 194, 0.9)",  // Sacral
-      "rgba(196, 118, 148, 0.85)", // Root
-    ];
-    chakraColors.forEach((col, i) => {
-      const yPos = cy - 166 + i * 38;
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(cx, yPos, i === 3 ? 7.5 : 5.5, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.needsUpdate = true;
-  return texture;
-}
-
-function createPetalMoteTexture(): THREE.CanvasTexture {
+function createSoftMoteTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 64;
   canvas.height = 64;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.save();
-    ctx.translate(32, 32);
-    const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, 26);
+    const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 28);
     grad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-    grad.addColorStop(0.55, "rgba(255, 255, 255, 0.45)");
+    grad.addColorStop(0.5, "rgba(255, 255, 255, 0.45)");
     grad.addColorStop(1, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 12, 24, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    ctx.fillRect(0, 0, 64, 64);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.needsUpdate = true;
@@ -179,12 +48,12 @@ export function SanctuaryBackdrop() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      50,
+      52,
       window.innerWidth / Math.max(window.innerHeight, 1),
       0.1,
       100
     );
-    camera.position.z = 10;
+    camera.position.set(0, 1.2, 10);
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -198,40 +67,85 @@ export function SanctuaryBackdrop() {
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // 1. Larger 3D Levitating Meditation Symbol (Lotus + Prominent Person + Chakras)
-    const symbolTexture = createMeditationSymbolTexture();
-    const symbolGeo = new THREE.PlaneGeometry(7.2, 7.2);
-    const symbolMat = new THREE.MeshBasicMaterial({
-      map: symbolTexture,
+    // 1. 3D Undulating Reiki Energy Field (sculpted harmonic wave mesh)
+    const fieldGeo = new THREE.PlaneGeometry(28, 18, 48, 32);
+    const fieldBase = Float32Array.from(
+      (fieldGeo.getAttribute("position") as THREE.BufferAttribute).array as Float32Array
+    );
+    const fieldMat = new THREE.MeshBasicMaterial({
+      color: "#C4B1EA",
+      wireframe: true,
       transparent: true,
-      opacity: 0.62,
-      depthWrite: false,
-      side: THREE.DoubleSide,
+      opacity: 0.22,
     });
-    const meditationSymbol = new THREE.Mesh(symbolGeo, symbolMat);
-    meditationSymbol.position.set(0, 0.1, -1.0);
-    scene.add(meditationSymbol);
+    const energyField = new THREE.Mesh(fieldGeo, fieldMat);
+    energyField.rotation.x = -Math.PI * 0.36;
+    energyField.position.set(0, -2.8, -3.5);
+    scene.add(energyField);
 
-    // 2. Expanding Reiki aura ripples radiating from the meditating figure
-    const rippleCount = 4;
-    const ripples = Array.from({ length: rippleCount }, (_, idx) => {
-      const geo = new THREE.RingGeometry(0.96, 1.0, 72);
+    // Secondary soft mint wave mesh layered slightly deeper
+    const field2Geo = new THREE.PlaneGeometry(28, 18, 36, 24);
+    const field2Base = Float32Array.from(
+      (field2Geo.getAttribute("position") as THREE.BufferAttribute).array as Float32Array
+    );
+    const field2Mat = new THREE.MeshBasicMaterial({
+      color: "#A8DEC3",
+      wireframe: true,
+      transparent: true,
+      opacity: 0.16,
+    });
+    const energyField2 = new THREE.Mesh(field2Geo, field2Mat);
+    energyField2.rotation.x = -Math.PI * 0.34;
+    energyField2.position.set(0, -3.2, -5.0);
+    scene.add(energyField2);
+
+    // 2. 3D Floating Translucent Healing Crystals (Octahedron & Icosahedron polyhedra)
+    const crystalColors = ["#C7B4ED", "#B4E2CA", "#F4C2D4", "#F7CEB7", "#A992DF"];
+    const crystals = Array.from({ length: 12 }, (_, idx) => {
+      const radius = 0.38 + (idx % 3) * 0.18;
+      const geo =
+        idx % 2 === 0
+          ? new THREE.OctahedronGeometry(radius, 0)
+          : new THREE.IcosahedronGeometry(radius * 0.85, 0);
       const mat = new THREE.MeshBasicMaterial({
-        color: idx % 2 === 0 ? "#B8A2E6" : "#A2DAC0",
+        color: crystalColors[idx % crystalColors.length],
         transparent: true,
-        opacity: 0.26,
-        side: THREE.DoubleSide,
-        depthWrite: false,
+        opacity: 0.28,
       });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(0, 0.1, -2.0);
-      scene.add(mesh);
-      return { mesh, geo, mat, offset: idx / rippleCount };
+      const wireGeo = new THREE.EdgesGeometry(geo);
+      const wireMat = new THREE.LineBasicMaterial({
+        color: "#7C64BA",
+        transparent: true,
+        opacity: 0.25,
+      });
+
+      const group = new THREE.Group();
+      group.add(new THREE.Mesh(geo, mat));
+      group.add(new THREE.LineSegments(wireGeo, wireMat));
+
+      const x = ((idx % 4) - 1.5) * 4.4 + (Math.random() - 0.5) * 1.4;
+      const y = (Math.floor(idx / 4) - 1) * 3.4 + (Math.random() - 0.5) * 1.0;
+      const z = -1.5 - (idx % 3) * 1.4;
+      group.position.set(x, y, z);
+
+      scene.add(group);
+      return {
+        group,
+        geo,
+        mat,
+        wireGeo,
+        wireMat,
+        baseX: x,
+        baseY: y,
+        phase: idx * 0.9,
+        rotSpeedX: 0.12 + (idx % 3) * 0.06,
+        rotSpeedY: 0.15 + (idx % 4) * 0.05,
+      };
     });
 
-    // 3. Soft drifting petal motes rising gently
-    const moteTexture = createPetalMoteTexture();
-    const moteCount = 45;
+    // 3. Soft sunlit dust motes rising gently
+    const moteTexture = createSoftMoteTexture();
+    const moteCount = 50;
     const motePos = new Float32Array(moteCount * 3);
     const moteColors = new Float32Array(moteCount * 3);
     const moteSpeed = new Float32Array(moteCount);
@@ -244,8 +158,8 @@ export function SanctuaryBackdrop() {
       new THREE.Color("#F7D0BA"),
     ];
 
-    const boundX = 11;
-    const boundY = 7;
+    const boundX = 12;
+    const boundY = 7.5;
 
     for (let i = 0; i < moteCount; i++) {
       motePos[i * 3] = (Math.random() - 0.5) * boundX * 2;
@@ -264,11 +178,11 @@ export function SanctuaryBackdrop() {
     moteGeo.setAttribute("color", new THREE.BufferAttribute(moteColors, 3));
 
     const moteMat = new THREE.PointsMaterial({
-      size: 0.48,
+      size: 0.42,
       map: moteTexture,
       vertexColors: true,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.55,
       depthWrite: false,
     });
     const motes = new THREE.Points(moteGeo, moteMat);
@@ -278,15 +192,15 @@ export function SanctuaryBackdrop() {
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
-    let scrollTilt = 0;
+    let scrollOffset = 0;
 
     const onPointerMove = (e: PointerEvent) => {
-      targetX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 0.7;
-      targetY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 0.5;
+      targetX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 1.2;
+      targetY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 0.9;
     };
 
     const onScroll = () => {
-      scrollTilt = window.scrollY * 0.0005;
+      scrollOffset = window.scrollY * 0.0014;
     };
 
     const onResize = () => {
@@ -310,27 +224,48 @@ export function SanctuaryBackdrop() {
       currentX += (targetX - currentX) * 0.04;
       currentY += (targetY - currentY) * 0.04;
 
-      meditationSymbol.position.y = 0.1 + Math.sin(t * 0.9) * 0.22;
-      const breath = 1 + Math.sin(t * 0.75) * 0.035;
-      meditationSymbol.scale.set(breath, breath, 1);
-      meditationSymbol.rotation.y = currentX * 0.45 + Math.sin(t * 0.35) * 0.08;
-      meditationSymbol.rotation.x = -currentY * 0.35 + scrollTilt * 0.15;
+      // Subtle camera parallax with pointer & scroll
+      camera.position.x = currentX * 0.8;
+      camera.position.y = 1.2 - currentY * 0.5 - scrollOffset * 0.4;
+      camera.lookAt(0, 0, -2);
 
-      ripples.forEach((r) => {
-        const progress = (t * 0.15 + r.offset) % 1;
-        const scale = 2.0 + progress * 4.8;
-        r.mesh.scale.set(scale, scale, 1);
-        r.mesh.position.y = meditationSymbol.position.y;
-        r.mat.opacity = (1 - progress) * 0.25;
-        r.mesh.rotation.y = meditationSymbol.rotation.y * 0.5;
-        r.mesh.rotation.x = meditationSymbol.rotation.x * 0.5;
+      // Animate 3D energy wave terrain
+      const f1Attr = fieldGeo.getAttribute("position") as THREE.BufferAttribute;
+      const f1Arr = f1Attr.array as Float32Array;
+      for (let i = 0; i < f1Arr.length; i += 3) {
+        const bx = fieldBase[i];
+        const by = fieldBase[i + 1];
+        f1Arr[i + 2] =
+          Math.sin(bx * 0.35 + t * 0.6 + scrollOffset) * 0.65 +
+          Math.cos(by * 0.4 + t * 0.5) * 0.55;
+      }
+      f1Attr.needsUpdate = true;
+
+      const f2Attr = field2Geo.getAttribute("position") as THREE.BufferAttribute;
+      const f2Arr = f2Attr.array as Float32Array;
+      for (let i = 0; i < f2Arr.length; i += 3) {
+        const bx = field2Base[i];
+        const by = field2Base[i + 1];
+        f2Arr[i + 2] =
+          Math.cos(bx * 0.3 + t * 0.45) * 0.7 +
+          Math.sin(by * 0.35 - t * 0.4 + scrollOffset) * 0.5;
+      }
+      f2Attr.needsUpdate = true;
+
+      // Gently float & tumble 3D healing crystals in place (no center orbiting)
+      crystals.forEach((c) => {
+        c.group.position.y = c.baseY + Math.sin(t * 0.65 + c.phase) * 0.35;
+        c.group.position.x = c.baseX + Math.cos(t * 0.4 + c.phase) * 0.22;
+        c.group.rotation.x = t * c.rotSpeedX + currentY * 0.3;
+        c.group.rotation.y = t * c.rotSpeedY + currentX * 0.3;
       });
 
+      // Gentle upward drifting motes
       const attr = moteGeo.getAttribute("position") as THREE.BufferAttribute;
       const arr = attr.array as Float32Array;
       for (let i = 0; i < moteCount; i++) {
         const ix = i * 3;
-        arr[ix] += Math.sin(t * 0.45 + motePhase[i]) * 0.004 + currentX * 0.002;
+        arr[ix] += Math.sin(t * 0.45 + motePhase[i]) * 0.004;
         arr[ix + 1] += moteSpeed[i];
         if (arr[ix + 1] > boundY) arr[ix + 1] = -boundY;
         if (arr[ix] > boundX) arr[ix] = -boundX;
@@ -348,15 +283,18 @@ export function SanctuaryBackdrop() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
-      symbolTexture.dispose();
-      symbolGeo.dispose();
-      symbolMat.dispose();
+      fieldGeo.dispose();
+      fieldMat.dispose();
+      field2Geo.dispose();
+      field2Mat.dispose();
       moteTexture.dispose();
       moteGeo.dispose();
       moteMat.dispose();
-      ripples.forEach((r) => {
-        r.geo.dispose();
-        r.mat.dispose();
+      crystals.forEach((c) => {
+        c.geo.dispose();
+        c.mat.dispose();
+        c.wireGeo.dispose();
+        c.wireMat.dispose();
       });
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -370,7 +308,7 @@ export function SanctuaryBackdrop() {
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#FBF8FC]"
     >
-      {/* Subtle sunlit sanctuary background photograph with gentle breathing pan */}
+      {/* Subtle sunlit sanctuary background photograph */}
       <motion.div
         animate={{ scale: [1.02, 1.06, 1.02] }}
         transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
@@ -385,10 +323,9 @@ export function SanctuaryBackdrop() {
         />
       </motion.div>
 
-      {/* Soft pastel light veil */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#FBF8FC]/60 via-[#FBF8FC]/45 to-[#FBF8FC]/75" />
 
-      {/* Sunlit pastel aura blobs */}
+      {/* Drifting sunlit pastel aura blobs */}
       <motion.div
         animate={{
           x: ["-3%", "8%", "-2%", "-3%"],
@@ -423,7 +360,7 @@ export function SanctuaryBackdrop() {
         className="absolute -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-radial from-[#D9CDF0]/45 via-[#FBDCCB]/20 to-transparent blur-2xl"
       />
 
-      {/* Three.js 3D floating meditation person, aura ripples, and petal motes */}
+      {/* Three.js 3D harmonic wave terrain & floating translucent healing crystals */}
       <div ref={canvasHostRef} className="absolute inset-0" />
     </div>
   );

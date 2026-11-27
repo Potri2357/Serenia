@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "Serenia Reiki Sanctuary",
     title: "Serenia Reiki Sanctuary | Usui Reiki in Chennai & Distance Healing",
     description:
-      "Calm your nervous system and restore quiet balance with Anaya Sundaram, Certified Usui Reiki Master Teacher.",
+      "Calm your nervous system and restore quiet balance at Serenia, founded in 2026 by Dr. Merlet Mershisha, Certified Usui Reiki Master Teacher.",
     images: [{ url: "/images/hero-sanctuary.jpg", width: 1200, height: 675 }],
   },
   robots: {

@@ -105,7 +105,7 @@ export default async function SessionDetailPage({
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <p className="text-xs text-muted text-center">
-                No payment required upfront in V1 · Confirm with Anaya first
+                No payment required upfront in V1 · Confirm with Dr. Merlet first
               </p>
             </div>
 

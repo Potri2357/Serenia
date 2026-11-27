@@ -385,7 +385,7 @@ export function HomeContent({
                   <div className="relative h-full w-full overflow-hidden rounded-[18px]">
                     <Image
                       src="/images/healer-anaya.jpg"
-                      alt="Anaya Sundaram, Certified Usui Reiki Master Teacher in Chennai"
+                      alt="Dr. Merlet Mershisha, Certified Usui Reiki Master Teacher in Chennai"
                       fill
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       className="object-cover"

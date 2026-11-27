@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ArrowRight, Award, HeartHandshake, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Anaya Sundaram",
+  title: "About Dr. Merlet Mershisha",
   description:
-    "Meet Anaya Sundaram, Certified Usui Shiki Ryoho Reiki Master Teacher in Adyar, Chennai.",
+    "Meet Dr. Merlet Mershisha, founder of Serenia Reiki Sanctuary (founded in 2026) and Certified Usui Shiki Ryoho Reiki Master Teacher in Adyar, Chennai.",
 };
 
 export default function AboutPage() {
@@ -18,17 +18,17 @@ export default function AboutPage() {
             A calm, grounded space to pause and breathe.
           </h1>
           <p className="text-lg leading-relaxed text-muted">
-            Serenia began in 2017 as a quiet single-room practice in Adyar, Chennai. Founded by Anaya Sundaram, the sanctuary was created for people who wanted the restorative stillness of Reiki without theatrics, dogma, or rushed appointments.
+            Serenia was founded in 2026 in Adyar, Chennai by Dr. Merlet Mershisha. The sanctuary was created for people who wanted the restorative stillness of Reiki without theatrics, dogma, or rushed appointments.
           </p>
           <p className="text-base leading-relaxed text-muted">
-            Trained in the traditional Usui Shiki Ryoho lineage and certified in trauma-informed somatic grounding, Anaya works with working professionals, caregivers, new mothers, and global distance clients seeking steadier sleep and nervous-system ease.
+            Trained in the traditional Usui Shiki Ryoho lineage and certified in trauma-informed somatic grounding, Dr. Merlet Mershisha works with working professionals, caregivers, new mothers, and global distance clients seeking steadier sleep and nervous-system ease.
           </p>
           <div className="pt-2">
             <Link
               href="/book"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white hover:bg-primary-hover transition-colors"
             >
-              Book a session with Anaya
+              Book a session with Dr. Merlet
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -38,7 +38,7 @@ export default function AboutPage() {
           <div className="relative aspect-[3/4] max-w-md mx-auto overflow-hidden rounded-[24px] border border-border bg-peach/30 shadow-[var(--shadow-card)]">
             <Image
               src="/images/healer-anaya.jpg"
-              alt="Anaya Sundaram seated in her sunlit Chennai studio"
+              alt="Dr. Merlet Mershisha seated in her sunlit Chennai studio"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 45vw"
