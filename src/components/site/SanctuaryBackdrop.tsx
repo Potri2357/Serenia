@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import * as THREE from "three";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 
 function createMeditationSymbolTexture(): THREE.CanvasTexture {
-  const size = 640;
+  const size = 768;
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
@@ -13,26 +14,26 @@ function createMeditationSymbolTexture(): THREE.CanvasTexture {
 
   if (ctx) {
     const cx = size / 2;
-    const cy = size / 2 + 12;
+    const cy = size / 2 + 16;
 
     // Soft outer halo glow behind meditation symbol
-    const halo = ctx.createRadialGradient(cx, cy - 20, 20, cx, cy - 20, 270);
-    halo.addColorStop(0, "rgba(217, 205, 240, 0.55)");
-    halo.addColorStop(0.55, "rgba(246, 211, 222, 0.25)");
+    const halo = ctx.createRadialGradient(cx, cy - 28, 30, cx, cy - 28, 340);
+    halo.addColorStop(0, "rgba(217, 205, 240, 0.62)");
+    halo.addColorStop(0.55, "rgba(246, 211, 222, 0.28)");
     halo.addColorStop(1, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(cx, cy - 20, 270, 0, Math.PI * 2);
+    ctx.arc(cx, cy - 28, 340, 0, Math.PI * 2);
     ctx.fill();
 
     // Outer sacred circle arc
-    ctx.strokeStyle = "rgba(94, 71, 154, 0.35)";
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = "rgba(94, 71, 154, 0.34)";
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.arc(cx, cy - 10, 228, 0.2 * Math.PI, 0.8 * Math.PI, true);
+    ctx.arc(cx, cy - 12, 290, 0.22 * Math.PI, 0.78 * Math.PI, true);
     ctx.stroke();
 
-    // Lotus petals (center, inner left/right, outer left/right)
+    // Lotus petals framing the meditating person
     const drawPetal = (
       angle: number,
       len: number,
@@ -41,7 +42,7 @@ function createMeditationSymbolTexture(): THREE.CanvasTexture {
       stroke: string
     ) => {
       ctx.save();
-      ctx.translate(cx, cy + 70);
+      ctx.translate(cx, cy + 125);
       ctx.rotate(angle);
       ctx.beginPath();
       ctx.moveTo(0, 0);
@@ -50,65 +51,77 @@ function createMeditationSymbolTexture(): THREE.CanvasTexture {
       ctx.fillStyle = fill;
       ctx.fill();
       ctx.strokeStyle = stroke;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.2;
       ctx.stroke();
       ctx.restore();
     };
 
-    drawPetal(-0.62, 165, 48, "rgba(207, 234, 223, 0.45)", "rgba(63, 143, 107, 0.28)");
-    drawPetal(0.62, 165, 48, "rgba(207, 234, 223, 0.45)", "rgba(63, 143, 107, 0.28)");
-    drawPetal(-0.32, 195, 56, "rgba(246, 211, 222, 0.55)", "rgba(176, 68, 106, 0.25)");
-    drawPetal(0.32, 195, 56, "rgba(246, 211, 222, 0.55)", "rgba(176, 68, 106, 0.25)");
-    drawPetal(0, 220, 64, "rgba(217, 205, 240, 0.65)", "rgba(94, 71, 154, 0.35)");
+    drawPetal(-0.66, 225, 62, "rgba(207, 234, 223, 0.42)", "rgba(63, 143, 107, 0.28)");
+    drawPetal(0.66, 225, 62, "rgba(207, 234, 223, 0.42)", "rgba(63, 143, 107, 0.28)");
+    drawPetal(-0.34, 265, 74, "rgba(246, 211, 222, 0.52)", "rgba(176, 68, 106, 0.26)");
+    drawPetal(0.34, 265, 74, "rgba(246, 211, 222, 0.52)", "rgba(176, 68, 106, 0.26)");
+    drawPetal(0, 300, 86, "rgba(217, 205, 240, 0.58)", "rgba(94, 71, 154, 0.34)");
 
-    // Meditating lotus-posture figure silhouette
+    // Prominent, graceful meditating person in lotus posture
     ctx.save();
-    ctx.strokeStyle = "rgba(94, 71, 154, 0.62)";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
-    ctx.lineWidth = 6;
+    ctx.strokeStyle = "rgba(94, 71, 154, 0.72)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.lineWidth = 7;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    // Head
+    // Soft crown halo behind head
+    const headHalo = ctx.createRadialGradient(cx, cy - 122, 8, cx, cy - 122, 68);
+    headHalo.addColorStop(0, "rgba(251, 220, 203, 0.7)");
+    headHalo.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = headHalo;
     ctx.beginPath();
-    ctx.arc(cx, cy - 58, 20, 0, Math.PI * 2);
+    ctx.arc(cx, cy - 122, 68, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Head
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.beginPath();
+    ctx.arc(cx, cy - 122, 34, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    // Shoulders, torso & crossed lotus legs
+    // Shoulders, serene torso, arms & wide crossed lotus legs
     ctx.beginPath();
-    ctx.moveTo(cx, cy - 32);
-    ctx.bezierCurveTo(cx - 42, cy - 26, cx - 54, cy + 18, cx - 84, cy + 44);
-    ctx.bezierCurveTo(cx - 98, cy + 56, cx - 72, cy + 72, cx - 32, cy + 62);
-    ctx.quadraticCurveTo(cx, cy + 52, cx + 32, cy + 62);
-    ctx.bezierCurveTo(cx + 72, cy + 72, cx + 98, cy + 56, cx + 84, cy + 44);
-    ctx.bezierCurveTo(cx + 54, cy + 18, cx + 42, cy - 26, cx, cy - 32);
+    ctx.moveTo(cx, cy - 80);
+    ctx.bezierCurveTo(cx - 72, cy - 72, cx - 96, cy + 4, cx - 152, cy + 56);
+    ctx.bezierCurveTo(cx - 176, cy + 78, cx - 134, cy + 108, cx - 56, cy + 90);
+    ctx.quadraticCurveTo(cx, cy + 72, cx + 56, cy + 90);
+    ctx.bezierCurveTo(cx + 134, cy + 108, cx + 176, cy + 78, cx + 152, cy + 56);
+    ctx.bezierCurveTo(cx + 96, cy + 4, cx + 72, cy - 72, cx, cy - 80);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // Subtle hands in Dhyana mudra / lap
+    // Arms & Dhyana mudra hands resting in lap
     ctx.beginPath();
-    ctx.moveTo(cx - 32, cy + 32);
-    ctx.quadraticCurveTo(cx, cy + 46, cx + 32, cy + 32);
+    ctx.moveTo(cx - 64, cy - 34);
+    ctx.quadraticCurveTo(cx - 76, cy + 28, cx - 32, cy + 44);
+    ctx.quadraticCurveTo(cx, cy + 56, cx + 32, cy + 44);
+    ctx.quadraticCurveTo(cx + 76, cy + 28, cx + 64, cy - 34);
     ctx.stroke();
     ctx.restore();
 
     // 7 aligned chakra energy points along the center spine
     const chakraColors = [
-      "rgba(168, 143, 216, 0.75)", // Crown
-      "rgba(125, 102, 184, 0.75)", // Third eye
-      "rgba(138, 211, 180, 0.75)", // Throat
-      "rgba(63, 143, 107, 0.75)",  // Heart
-      "rgba(244, 186, 152, 0.8)",  // Solar plexus
-      "rgba(238, 168, 194, 0.8)",  // Sacral
-      "rgba(196, 118, 148, 0.75)", // Root
+      "rgba(168, 143, 216, 0.85)", // Crown
+      "rgba(125, 102, 184, 0.85)", // Third eye
+      "rgba(138, 211, 180, 0.85)", // Throat
+      "rgba(63, 143, 107, 0.88)",  // Heart
+      "rgba(244, 186, 152, 0.9)",  // Solar plexus
+      "rgba(238, 168, 194, 0.9)",  // Sacral
+      "rgba(196, 118, 148, 0.85)", // Root
     ];
     chakraColors.forEach((col, i) => {
-      const yPos = cy - 92 + i * 24;
+      const yPos = cy - 166 + i * 38;
       ctx.fillStyle = col;
       ctx.beginPath();
-      ctx.arc(cx, yPos, i === 3 ? 5.5 : 4, 0, Math.PI * 2);
+      ctx.arc(cx, yPos, i === 3 ? 7.5 : 5.5, 0, Math.PI * 2);
       ctx.fill();
     });
   }
@@ -185,28 +198,28 @@ export function SanctuaryBackdrop() {
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // 1. 3D Levitating Meditation Symbol (Lotus + Meditating Figure + Chakras)
+    // 1. Larger 3D Levitating Meditation Symbol (Lotus + Prominent Person + Chakras)
     const symbolTexture = createMeditationSymbolTexture();
-    const symbolGeo = new THREE.PlaneGeometry(5.6, 5.6);
+    const symbolGeo = new THREE.PlaneGeometry(7.2, 7.2);
     const symbolMat = new THREE.MeshBasicMaterial({
       map: symbolTexture,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.62,
       depthWrite: false,
       side: THREE.DoubleSide,
     });
     const meditationSymbol = new THREE.Mesh(symbolGeo, symbolMat);
-    meditationSymbol.position.set(0, 0.1, -1.2);
+    meditationSymbol.position.set(0, 0.1, -1.0);
     scene.add(meditationSymbol);
 
-    // 2. Expanding Reiki aura ripples radiating from the meditation symbol
+    // 2. Expanding Reiki aura ripples radiating from the meditating figure
     const rippleCount = 4;
     const ripples = Array.from({ length: rippleCount }, (_, idx) => {
-      const geo = new THREE.RingGeometry(0.95, 1.0, 72);
+      const geo = new THREE.RingGeometry(0.96, 1.0, 72);
       const mat = new THREE.MeshBasicMaterial({
         color: idx % 2 === 0 ? "#B8A2E6" : "#A2DAC0",
         transparent: true,
-        opacity: 0.28,
+        opacity: 0.26,
         side: THREE.DoubleSide,
         depthWrite: false,
       });
@@ -297,17 +310,15 @@ export function SanctuaryBackdrop() {
       currentX += (targetX - currentX) * 0.04;
       currentY += (targetY - currentY) * 0.04;
 
-      // Gentle levitation, breathing scale, and 3D tilt on the meditation symbol
       meditationSymbol.position.y = 0.1 + Math.sin(t * 0.9) * 0.22;
       const breath = 1 + Math.sin(t * 0.75) * 0.035;
       meditationSymbol.scale.set(breath, breath, 1);
       meditationSymbol.rotation.y = currentX * 0.45 + Math.sin(t * 0.35) * 0.08;
       meditationSymbol.rotation.x = -currentY * 0.35 + scrollTilt * 0.15;
 
-      // Expanding Reiki aura ripples around the meditation symbol
       ripples.forEach((r) => {
         const progress = (t * 0.15 + r.offset) % 1;
-        const scale = 1.6 + progress * 4.5;
+        const scale = 2.0 + progress * 4.8;
         r.mesh.scale.set(scale, scale, 1);
         r.mesh.position.y = meditationSymbol.position.y;
         r.mat.opacity = (1 - progress) * 0.25;
@@ -315,7 +326,6 @@ export function SanctuaryBackdrop() {
         r.mesh.rotation.x = meditationSymbol.rotation.x * 0.5;
       });
 
-      // Gentle upward drifting petal motes
       const attr = moteGeo.getAttribute("position") as THREE.BufferAttribute;
       const arr = attr.array as Float32Array;
       for (let i = 0; i < moteCount; i++) {
@@ -360,6 +370,24 @@ export function SanctuaryBackdrop() {
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#FBF8FC]"
     >
+      {/* Subtle sunlit sanctuary background photograph with gentle breathing pan */}
+      <motion.div
+        animate={{ scale: [1.02, 1.06, 1.02] }}
+        transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-0 opacity-25"
+      >
+        <Image
+          src="/images/bg-sanctuary-mist.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      </motion.div>
+
+      {/* Soft pastel light veil */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#FBF8FC]/60 via-[#FBF8FC]/45 to-[#FBF8FC]/75" />
+
       {/* Sunlit pastel aura blobs */}
       <motion.div
         animate={{
@@ -368,7 +396,7 @@ export function SanctuaryBackdrop() {
           scale: [1, 1.08, 0.97, 1],
         }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-28 -left-24 h-[520px] w-[520px] rounded-full bg-[#D9CDF0]/55 blur-[110px]"
+        className="absolute -top-28 -left-24 h-[520px] w-[520px] rounded-full bg-[#D9CDF0]/45 blur-[110px]"
       />
       <motion.div
         animate={{
@@ -377,7 +405,7 @@ export function SanctuaryBackdrop() {
           scale: [1, 0.95, 1.08, 1],
         }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[14%] -right-24 h-[460px] w-[460px] rounded-full bg-[#F6D3DE]/50 blur-[110px]"
+        className="absolute top-[14%] -right-24 h-[460px] w-[460px] rounded-full bg-[#F6D3DE]/40 blur-[110px]"
       />
       <motion.div
         animate={{
@@ -386,7 +414,7 @@ export function SanctuaryBackdrop() {
           scale: [1, 1.08, 0.96, 1],
         }}
         transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -bottom-28 left-[18%] h-[520px] w-[520px] rounded-full bg-[#CFEADF]/55 blur-[115px]"
+        className="absolute -bottom-28 left-[18%] h-[520px] w-[520px] rounded-full bg-[#CFEADF]/45 blur-[115px]"
       />
 
       {/* Interactive cursor-following warm glow */}
@@ -395,7 +423,7 @@ export function SanctuaryBackdrop() {
         className="absolute -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-radial from-[#D9CDF0]/45 via-[#FBDCCB]/20 to-transparent blur-2xl"
       />
 
-      {/* Three.js 3D floating meditation symbol, aura ripples, and petal motes */}
+      {/* Three.js 3D floating meditation person, aura ripples, and petal motes */}
       <div ref={canvasHostRef} className="absolute inset-0" />
     </div>
   );
