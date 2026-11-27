@@ -67,7 +67,7 @@ export function LoginForm() {
         </span>
         <h1 className="font-display text-3xl text-ink">Sign in to Serenia</h1>
         <p className="text-sm text-muted">
-          Access your sanctuary space or continue to request a session.
+          Access your healing centre account or continue to request a session.
         </p>
       </div>
 

@@ -100,7 +100,7 @@ export function HomeContent({
                 <div className="relative h-full w-full overflow-hidden rounded-[18px]">
                   <Image
                     src="/images/hero-sanctuary.jpg"
-                    alt="Sunlit Serenia Reiki sanctuary room in Adyar, Chennai with linen curtains and treatment table"
+                    alt="Sunlit Serenia Reiki healing centre room in Adyar, Chennai with linen curtains and treatment table"
                     fill
                     priority
                     fetchPriority="high"

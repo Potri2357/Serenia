@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
       sendEmail({
         to: data.clientEmail,
         subject: `Serenia Booking Request Received (${record.reference})`,
-        text: `Namaste ${data.clientName},\n\nThank you for requesting a ${service.name} (${data.mode === "in_person" ? "In-person, Chennai" : "Distance"}) session at Serenia.\n\nRequested time: ${formattedVisitorTime}\nReference: ${record.reference}\n\nDr. Merlet will review and confirm your slot within a few hours with payment details.\n\nComplementary care notice: Reiki is a gentle relaxation practice and is not a substitute for medical diagnosis or treatment.\n\nWarmly,\nSerenia Reiki Sanctuary`,
+        text: `Namaste ${data.clientName},\n\nThank you for requesting a ${service.name} (${data.mode === "in_person" ? "In-person, Chennai" : "Distance"}) session at Serenia.\n\nRequested time: ${formattedVisitorTime}\nReference: ${record.reference}\n\nDr. Merlet will review and confirm your slot within a few hours with payment details.\n\nComplementary care notice: Reiki is a gentle relaxation practice and is not a substitute for medical diagnosis or treatment.\n\nWarmly,\nSerenia Reiki Healing Centre`,
       }),
       sendEmail({
         to: process.env.HEALER_EMAIL || "anaya@serenia.in",

@@ -57,8 +57,8 @@ export async function POST(request: NextRequest) {
       }),
       sendEmail({
         to: data.email,
-        subject: "We received your message — Serenia Reiki Sanctuary",
-        text: `Namaste ${data.name},\n\nThank you for reaching out about "${data.subject}". Dr. Merlet will reply within 24 hours.\n\nWarmly,\nSerenia Reiki Sanctuary`,
+        subject: "We received your message — Serenia Reiki Healing Centre",
+        text: `Namaste ${data.name},\n\nThank you for reaching out about "${data.subject}". Dr. Merlet will reply within 24 hours.\n\nWarmly,\nSerenia Reiki Healing Centre`,
       }),
       appendAuditLog({
         actor: data.email,

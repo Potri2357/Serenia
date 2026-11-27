@@ -19,7 +19,7 @@ export function Footer() {
             />
             <div>
               <span className="font-display text-lg font-semibold text-ink block leading-tight">
-                Serenia Reiki Sanctuary
+                Serenia Reiki Healing Centre
               </span>
               <span className="text-xs text-muted flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
                 <span className="inline-flex items-center gap-1">
@@ -50,7 +50,7 @@ export function Footer() {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border/70 pt-5 text-xs text-muted">
           <p>
-            © {new Date().getFullYear()} Serenia Reiki Sanctuary · Complementary relaxation practice, not a medical substitute.
+            © {new Date().getFullYear()} Serenia Reiki Healing Centre · Complementary relaxation practice, not a medical substitute.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/legal/privacy" className="hover:text-primary">Privacy</Link>

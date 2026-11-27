@@ -48,7 +48,7 @@
       "Calms overactive mental chatter before bedtime",
       "Includes a personalised evening wind-down ritual"
     ],
-    "whatToExpect": "Held exclusively in our Adyar sanctuary, this 75-minute session opens with gentle breathwork and warm acoustic tones from hand-hammered singing bowls, followed by 50 minutes of unhurried Reiki focused on the head, heart, and solar plexus.",
+    "whatToExpect": "Held exclusively in our Adyar healing centre, this 75-minute session opens with gentle breathwork and warm acoustic tones from hand-hammered singing bowls, followed by 50 minutes of unhurried Reiki focused on the head, heart, and solar plexus.",
     "whoItIsFor": "Designed for anyone struggling with restless nights, burnout recovery, or sensory overload.",
     "faqs": [
       {
@@ -59,8 +59,8 @@
   },
   {
     "id": "svc-distance",
-    "slug": "distance-reiki-sanctuary",
-    "name": "Distance Reiki Sanctuary",
+    "slug": "distance-reiki-healing",
+    "name": "Distance Reiki Healing",
     "tagline": "Live time-zone aware healing session via Google Meet or quiet audio from wherever you live.",
     "durationMinutes": 45,
     "priceInr": 1800,

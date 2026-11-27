@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/site/ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Reach out to Dr. Merlet Mershisha at Serenia Reiki Sanctuary in Adyar, Chennai.",
+    "Reach out to Dr. Merlet Mershisha at Serenia Reiki Healing Centre in Adyar, Chennai.",
 };
 
 export default async function ContactPage({
@@ -33,7 +33,7 @@ export default async function ContactPage({
 
         <aside className="lg:col-span-5 space-y-6">
           <div className="rounded-[24px] border border-border bg-surface p-7 shadow-[var(--shadow-soft)] space-y-5">
-            <h2 className="font-display text-2xl text-ink">Sanctuary Details</h2>
+            <h2 className="font-display text-2xl text-ink">Centre Details</h2>
             <ul className="space-y-4 text-sm text-muted">
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />

@@ -19,16 +19,16 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://serenia.in"),
   title: {
-    default: "Serenia Reiki Sanctuary | Calm Usui Reiki in Chennai & Worldwide",
-    template: "%s | Serenia Reiki Sanctuary",
+    default: "Serenia Reiki Healing Centre | Calm Usui Reiki in Chennai & Worldwide",
+    template: "%s | Serenia Reiki Healing Centre",
   },
   description:
     "Gentle, grounded Usui Reiki healing sessions in Adyar, Chennai and live distance sessions across time zones for stress relief, deeper sleep, and emotional clarity.",
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Serenia Reiki Sanctuary",
-    title: "Serenia Reiki Sanctuary | Usui Reiki in Chennai & Distance Healing",
+    siteName: "Serenia Reiki Healing Centre",
+    title: "Serenia Reiki Healing Centre | Usui Reiki in Chennai & Distance Healing",
     description:
       "Calm your nervous system and restore quiet balance at Serenia, founded in 2026 by Dr. Merlet Mershisha, Certified Usui Reiki Master Teacher.",
     images: [{ url: "/images/hero-sanctuary.jpg", width: 1200, height: 675 }],
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "HealthAndBeautyBusiness",
-  name: "Serenia Reiki Sanctuary",
+  name: "Serenia Reiki Healing Centre",
   description:
     "Usui Reiki healing sessions in Adyar, Chennai and live distance Reiki across time zones.",
   address: {

@@ -60,8 +60,8 @@ export async function POST(request: NextRequest) {
 
     const text =
       nextStatus === "confirmed"
-        ? `Namaste ${updated.clientName},\n\nYour ${updated.serviceName} session on ${formattedTime} is confirmed.\n${note ? `\nNote from Dr. Merlet: ${note}\n` : ""}\nPlease arrive 5 minutes early (or join the video link sent separately). UPI / payment details: serenia@okicici (INR ${updated.priceInr}).\n\nWarmly,\nDr. Merlet Mershisha · Serenia Reiki Sanctuary`
-        : `Namaste ${updated.clientName},\n\nUnfortunately we are unable to accommodate your requested slot on ${formattedTime}.\n${note ? `\nNote from Dr. Merlet: ${note}\n` : ""}\nPlease visit our booking page to choose another open time, or reply to this email so we can find a slot together.\n\nWarmly,\nDr. Merlet Mershisha · Serenia Reiki Sanctuary`;
+        ? `Namaste ${updated.clientName},\n\nYour ${updated.serviceName} session on ${formattedTime} is confirmed.\n${note ? `\nNote from Dr. Merlet: ${note}\n` : ""}\nPlease arrive 5 minutes early (or join the video link sent separately). UPI / payment details: serenia@okicici (INR ${updated.priceInr}).\n\nWarmly,\nDr. Merlet Mershisha · Serenia Reiki Healing Centre`
+        : `Namaste ${updated.clientName},\n\nUnfortunately we are unable to accommodate your requested slot on ${formattedTime}.\n${note ? `\nNote from Dr. Merlet: ${note}\n` : ""}\nPlease visit our booking page to choose another open time, or reply to this email so we can find a slot together.\n\nWarmly,\nDr. Merlet Mershisha · Serenia Reiki Healing Centre`;
 
     await Promise.all([
       sendEmail({ to: updated.clientEmail, subject, text }),

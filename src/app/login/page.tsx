@@ -3,7 +3,7 @@ import { LoginForm } from "@/components/site/LoginForm";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to Serenia Reiki Sanctuary.",
+  description: "Sign in to Serenia Reiki Healing Centre.",
 };
 
 export default function LoginPage() {

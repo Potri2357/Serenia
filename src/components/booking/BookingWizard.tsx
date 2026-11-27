@@ -68,7 +68,7 @@ function generateIcsContent(booking: BookingRecord): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Serenia Reiki Sanctuary//Booking V1//EN",
+    "PRODID:-//Serenia Reiki Healing Centre//Booking V1//EN",
     "BEGIN:VEVENT",
     `UID:${booking.id}@serenia.in`,
     `DTSTAMP:${toIcsDate(new Date().toISOString())}`,
@@ -77,7 +77,7 @@ function generateIcsContent(booking: BookingRecord): string {
     `SUMMARY:Serenia Reiki: ${booking.serviceName}`,
     `DESCRIPTION:Reference ${booking.reference}. Complementary Reiki session with Dr. Merlet Mershisha.`,
     booking.mode === "in_person"
-      ? "LOCATION:Serenia Reiki Sanctuary, 14 2nd Crescent Park Rd, Adyar, Chennai"
+      ? "LOCATION:Serenia Reiki Healing Centre, 14 2nd Crescent Park Rd, Adyar, Chennai"
       : "LOCATION:Online Distance Session (Link sent upon confirmation)",
     "END:VEVENT",
     "END:VCALENDAR",

@@ -13,7 +13,7 @@
     { "weekday": 6, "enabled": true, "start": "10:00", "end": "16:00" }
   ],
   "exceptions": [
-    { "date": "2026-12-25", "reason": "Winter Sanctuary Pause" },
+    { "date": "2026-12-25", "reason": "Winter Centre Holiday" },
     { "date": "2027-01-01", "reason": "New Year Quiet Day" }
   ]
 }

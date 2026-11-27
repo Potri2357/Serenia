@@ -143,7 +143,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     hero: {
       title: "Calm your nervous system, restore your quiet balance.",
       subtitle:
-        "Gentle, grounded Usui Reiki sessions in Chennai and worldwide via distance healing. A quiet sanctuary for stress relief, deeper sleep, and emotional clarity.",
+        "Gentle, grounded Usui Reiki sessions in Chennai and worldwide via distance healing. A calm healing centre for stress relief, deeper sleep, and emotional clarity.",
       primaryCta: "Book a Session",
       secondaryCta: "Explore Sessions",
       trustItems: [
@@ -175,7 +175,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           title: "Distance Healing",
           desc: "Time-zone aware live sessions from your own bedroom or quiet corner.",
-          href: "/sessions/distance-reiki-sanctuary",
+          href: "/sessions/distance-reiki-healing",
         },
         {
           title: "Emotional Transitions",
@@ -227,7 +227,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       coursesSubtitle:
         "Intimate weekend trainings in Adyar, Chennai for self-healing and practitioner certification.",
       viewAllCourses: "Explore all courses",
-      atmosphereTitle: "Inside the Adyar Sanctuary",
+      atmosphereTitle: "Inside the Adyar Healing Centre",
       atmosphereSubtitle:
         "Soft natural light, organic cotton linens, brass singing bowls, and 15-minute quiet buffers between every visit.",
       viewGallery: "Open gallery",
@@ -289,13 +289,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     footer: {
       tagline:
-        "A calm, light-filled Reiki sanctuary in Adyar, Chennai, offering in-person and distance healing worldwide.",
+        "A calm, light-filled Reiki healing centre in Adyar, Chennai, offering in-person and distance healing worldwide.",
       practice: "Practice",
       learn: "Learn & Connect",
       legal: "Compliance",
       disclaimer:
         "Complementary Care Notice: Reiki is a gentle relaxation and energy-balancing practice. It does not diagnose, treat, or replace licensed medical or psychological care.",
-      rights: "Serenia Reiki Sanctuary. All rights reserved.",
+      rights: "Serenia Reiki Healing Centre. All rights reserved.",
     },
     common: {
       inPerson: "In-person · Chennai",
@@ -363,7 +363,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           title: "தொலைநிலை அமர்வு",
           desc: "உங்கள் இல்லத்திலிருந்தபடியே உங்கள் நேர மண்டலத்தில் நேரலை அமர்வு.",
-          href: "/sessions/distance-reiki-sanctuary",
+          href: "/sessions/distance-reiki-healing",
         },
         {
           title: "மனத் தெளிவு",
@@ -547,7 +547,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
         {
           title: "डिस्टेंस हीलिंग",
           desc: "अपने घर के आराम से अपने टाइम ज़ोन में लाइव सत्र।",
-          href: "/sessions/distance-reiki-sanctuary",
+          href: "/sessions/distance-reiki-healing",
         },
         {
           title: "भावनात्मक स्पष्टता",

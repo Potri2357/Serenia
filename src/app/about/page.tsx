@@ -6,7 +6,7 @@ import { ArrowRight, Award, HeartHandshake, Sparkles } from "lucide-react";
 export const metadata: Metadata = {
   title: "About Dr. Merlet Mershisha",
   description:
-    "Meet Dr. Merlet Mershisha, founder of Serenia Reiki Sanctuary (founded in 2026) and Certified Usui Shiki Ryoho Reiki Master Teacher in Adyar, Chennai.",
+    "Meet Dr. Merlet Mershisha, founder of Serenia Reiki Healing Centre (founded in 2026) and Certified Usui Shiki Ryoho Reiki Master Teacher in Adyar, Chennai.",
 };
 
 export default function AboutPage() {
@@ -18,7 +18,7 @@ export default function AboutPage() {
             A calm, grounded space to pause and breathe.
           </h1>
           <p className="text-lg leading-relaxed text-muted">
-            Serenia was founded in 2026 in Adyar, Chennai by Dr. Merlet Mershisha. The sanctuary was created for people who wanted the restorative stillness of Reiki without theatrics, dogma, or rushed appointments.
+            Serenia Reiki Healing Centre was founded in 2026 in Adyar, Chennai by Dr. Merlet Mershisha. The centre was created for people who wanted the restorative stillness of Reiki without theatrics, dogma, or rushed appointments.
           </p>
           <p className="text-base leading-relaxed text-muted">
             Trained in the traditional Usui Shiki Ryoho lineage and certified in trauma-informed somatic grounding, Dr. Merlet Mershisha works with working professionals, caregivers, new mothers, and global distance clients seeking steadier sleep and nervous-system ease.
@@ -84,7 +84,7 @@ export default function AboutPage() {
 
       <section className="rounded-[24px] border border-border bg-surface p-8 sm:p-12 grid gap-8 lg:grid-cols-12 items-center">
         <div className="lg:col-span-6 space-y-4">
-          <h2 className="font-display text-3xl text-ink">Inside the Adyar Sanctuary</h2>
+          <h2 className="font-display text-3xl text-ink">Inside the Adyar Healing Centre</h2>
           <p className="text-base leading-relaxed text-muted">
             Tucked onto a quiet tree-lined lane in Gandhi Nagar, Adyar, our room is filled with natural morning light, organic cotton linens, brass singing bowls, and warm herbal tea. Only one client is scheduled at a time, with 15-minute buffers between visits so you never feel rushed out the door.
           </p>
@@ -92,7 +92,7 @@ export default function AboutPage() {
             href="/gallery"
             className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
-            View sanctuary gallery
+            View centre gallery
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

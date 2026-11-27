@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <p className="text-sm text-muted">Last updated: 27 November 2026</p>
       <div className="space-y-4 text-base leading-relaxed text-ink/90">
         <p>
-          Serenia Reiki Sanctuary respects your privacy and handles personal information in accordance with India&apos;s Digital Personal Data Protection (DPDP) Act and the European Union General Data Protection Regulation (GDPR) where applicable.
+          Serenia Reiki Healing Centre respects your privacy and handles personal information in accordance with India&apos;s Digital Personal Data Protection (DPDP) Act and the European Union General Data Protection Regulation (GDPR) where applicable.
         </p>
         <h2 className="font-display text-2xl text-ink pt-4">What we collect</h2>
         <p>
