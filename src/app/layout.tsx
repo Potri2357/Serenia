@@ -7,6 +7,7 @@ import { Footer } from "@/components/site/Footer";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { CookieConsent } from "@/components/site/CookieConsent";
 import { ScrollProgressBar } from "@/components/site/ScrollEffects";
+import { SanctuaryBackdrop } from "@/components/site/SanctuaryBackdrop";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -77,15 +78,18 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <LanguageProvider>
+          <SanctuaryBackdrop />
           <ScrollProgressBar />
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          <Header />
-          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-            {children}
-          </main>
-          <Footer />
+          <div className="relative z-10 flex min-h-screen flex-col">
+            <a href="#main-content" className="skip-link">
+              Skip to main content
+            </a>
+            <Header />
+            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+            <Footer />
+          </div>
           <FloatingWhatsApp />
           <CookieConsent />
         </LanguageProvider>

@@ -27,7 +27,6 @@ import type { Course, FaqGroup, GalleryItem, Service, Testimonial } from "@/lib/
 import { FaqAccordion } from "@/components/site/FaqAccordion";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { BreathingPause } from "@/components/site/BreathingPause";
-import { ThreeAmbientAura } from "@/components/site/ThreeAmbientAura";
 import { ScrollReveal } from "@/components/site/ScrollEffects";
 import { Meditation3DCard } from "@/components/site/Meditation3DCard";
 
@@ -57,10 +56,8 @@ export function HomeContent({
 
   return (
     <div className="pb-8 overflow-x-hidden">
-      {/* Hero with Three.js Ambient Aura */}
+      {/* Hero */}
       <section className="relative pt-8 pb-16 sm:pt-12 sm:pb-24 overflow-hidden">
-        <ThreeAmbientAura />
-
         <div className="container-serenia relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <motion.div
