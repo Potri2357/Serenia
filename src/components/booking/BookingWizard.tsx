@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { addDays, format, parseISO } from "date-fns";
 import { formatInTimeZone } from "date-fns-tz";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,9 +13,13 @@ import {
   Check,
   Clock,
   Globe2,
+  HeartHandshake,
   MapPin,
   MessageCircle,
+  Moon,
   Sparkles,
+  Sun,
+  Wind,
 } from "lucide-react";
 import type { Service } from "@/lib/content";
 import type { TimeSlot } from "@/lib/availability";
@@ -33,6 +37,13 @@ const COMMON_TIMEZONES = [
   "America/New_York",
   "America/Los_Angeles",
   "Australia/Sydney",
+];
+
+const INTENTION_CHIPS = [
+  { label: "Deep Sleep", icon: Moon },
+  { label: "Stress Relief", icon: Wind },
+  { label: "Emotional Clarity", icon: HeartHandshake },
+  { label: "Morning Grounding", icon: Sun },
 ];
 
 const DRAFT_KEY = "serenia_booking_draft_v1";
@@ -315,7 +326,7 @@ export function BookingWizard({ services }: { services: Service[] }) {
   return (
     <div className="space-y-8">
       {/* Stepper */}
-      <nav aria-label="Progress" className="rounded-[24px] border border-border bg-surface p-4 sm:p-5">
+      <nav aria-label="Progress" className="rounded-[24px] glass-panel p-4 sm:p-5">
         <ol className="grid grid-cols-5 gap-2">
           {t.booking.steps.map((label, idx) => {
             const num = idx + 1;
@@ -353,14 +364,16 @@ export function BookingWizard({ services }: { services: Service[] }) {
         </ol>
       </nav>
 
-      {/* Main Card */}
-      <motion.div
-        key={step}
-        initial={{ opacity: 0.94, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className="rounded-[24px] border border-border bg-surface p-6 sm:p-10 shadow-[var(--shadow-card)]"
-      >
+      {/* Main Card with AnimatePresence transitions */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step}
+          initial={{ opacity: 0, y: 12, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -10, scale: 0.99 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-[24px] glass-panel p-5 sm:p-10"
+        >
         {/* STEP 1: SERVICE */}
         {step === 1 && (
           <div className="space-y-8">
@@ -748,6 +761,44 @@ export function BookingWizard({ services }: { services: Service[] }) {
               </div>
             </div>
 
+            <div className="space-y-2.5">
+              <span className="block text-sm font-medium text-ink">
+                Choose an energy focus (optional)
+              </span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {INTENTION_CHIPS.map((chip) => {
+                  const Icon = chip.icon;
+                  const active = reason.includes(chip.label);
+                  return (
+                    <motion.button
+                      key={chip.label}
+                      type="button"
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() =>
+                        setReason((prev) =>
+                          prev.includes(chip.label)
+                            ? prev.replace(chip.label, "").replace(/^\s*·\s*|\s*·\s*$/g, "").trim()
+                            : prev
+                            ? `${prev} · ${chip.label}`
+                            : chip.label
+                        )
+                      }
+                      aria-pressed={active}
+                      className={cn(
+                        "flex min-h-[44px] items-center gap-2 rounded-[14px] border px-3 py-2 text-xs font-medium transition-colors",
+                        active
+                          ? "border-primary bg-primary text-white"
+                          : "border-border bg-surface/80 text-ink hover:bg-lavender-soft"
+                      )}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{chip.label}</span>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="space-y-1.5">
               <label htmlFor="book-reason" className="block text-sm font-medium text-ink">
                 What brings you to Reiki? (optional)
@@ -890,9 +941,18 @@ export function BookingWizard({ services }: { services: Service[] }) {
         {step === 5 && confirmedBooking && (
           <div className="space-y-8">
             <div className="flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mint text-success">
-                <Check className="h-6 w-6" aria-hidden="true" />
-              </span>
+              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scale: 0.8, opacity: 0.7 }}
+                  animate={{ scale: 1.75, opacity: 0 }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+                  className="absolute inset-0 rounded-full bg-mint"
+                />
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-mint text-success">
+                  <Check className="h-6 w-6" aria-hidden="true" />
+                </span>
+              </div>
               <div className="space-y-1">
                 <h2
                   ref={stepHeadingRef}
@@ -969,7 +1029,8 @@ export function BookingWizard({ services }: { services: Service[] }) {
             </button>
           </div>
         )}
-      </motion.div>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

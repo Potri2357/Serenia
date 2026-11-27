@@ -66,6 +66,12 @@ export function Header() {
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
+            href="/login"
+            className="hidden sm:inline-flex min-h-[40px] items-center justify-center rounded-full px-3.5 py-2 text-sm font-medium text-muted hover:text-ink hover:bg-lavender-soft transition-colors"
+          >
+            Sign in
+          </Link>
+          <Link
             href="/book"
             className="inline-flex min-h-[40px] sm:min-h-[44px] items-center justify-center rounded-full bg-primary px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover whitespace-nowrap"
           >
@@ -117,6 +123,13 @@ export function Header() {
               className="flex min-h-[44px] items-center rounded-xl px-3.5 text-base font-medium text-ink hover:bg-lavender-soft"
             >
               {t.nav.gallery}
+            </Link>
+            <Link
+              href="/login"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[44px] items-center rounded-xl px-3.5 text-base font-medium text-primary hover:bg-lavender-soft"
+            >
+              Sign in
             </Link>
           </nav>
         </div>

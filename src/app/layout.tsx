@@ -6,6 +6,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { CookieConsent } from "@/components/site/CookieConsent";
+import { ScrollProgressBar } from "@/components/site/ScrollEffects";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -76,6 +77,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <LanguageProvider>
+          <ScrollProgressBar />
           <a href="#main-content" className="skip-link">
             Skip to main content
           </a>
