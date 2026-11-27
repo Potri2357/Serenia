@@ -1,0 +1,28 @@
+{
+  "images": [
+    {
+      "path": "/images/hero-sanctuary.jpg",
+      "creator": "Serenia Bespoke Editorial Generation",
+      "license": "Project Owned (Commercial Use Cleared)",
+      "notes": "Replace with healer's own studio photography prior to final launch per PRD Section 6.5."
+    },
+    {
+      "path": "/images/healer-anaya.jpg",
+      "creator": "Serenia Bespoke Editorial Generation",
+      "license": "Project Owned (Commercial Use Cleared)",
+      "notes": "Placeholder portrait until Anaya's studio photoshoot."
+    },
+    {
+      "path": "/images/session-singing-bowl.jpg",
+      "creator": "Serenia Bespoke Editorial Generation",
+      "license": "Project Owned (Commercial Use Cleared)",
+      "notes": "Sound & Reiki still life."
+    },
+    {
+      "path": "/images/distance-reiki.jpg",
+      "creator": "Serenia Bespoke Editorial Generation",
+      "license": "Project Owned (Commercial Use Cleared)",
+      "notes": "Distance Reiki corner."
+    }
+  ]
+}

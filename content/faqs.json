@@ -1,0 +1,45 @@
+[
+  {
+    "group": "Getting Started",
+    "items": [
+      {
+        "q": "What is Reiki, and is it tied to any religion?",
+        "a": "Reiki is a gentle Japanese relaxation and energy-balancing practice founded by Mikao Usui. It is completely non-denominational and welcomes people of every faith or no faith at all."
+      },
+      {
+        "q": "Is Reiki a substitute for medical or psychological care?",
+        "a": "No. Reiki is a complementary wellness practice that supports relaxation and stress relief. It never replaces medical diagnosis, prescription treatment, or licensed mental health care."
+      },
+      {
+        "q": "What should I wear to an in-person session?",
+        "a": "Comfortable, loose-fitting cotton clothing. You remain fully clothed throughout the session—you only remove your shoes and spectacles if you wish."
+      }
+    ]
+  },
+  {
+    "group": "Distance & Online Sessions",
+    "items": [
+      {
+        "q": "How do time zones work for NRI and international clients?",
+        "a": "Our booking calendar automatically detects your local time zone and converts Anaya's Chennai availability so you never have to do IST math."
+      },
+      {
+        "q": "Do I have to stay on camera during distance Reiki?",
+        "a": "Only for the first 5–10 minutes while we say hello and set your intention. Once you lie down, you may turn off your camera and simply listen for the closing chime."
+      }
+    ]
+  },
+  {
+    "group": "Booking, Payments & Policy",
+    "items": [
+      {
+        "q": "How do I pay in Version 1?",
+        "a": "Submitting the booking form reserves your requested slot for Anaya's personal review. Once confirmed, you receive UPI or international payment details by email."
+      },
+      {
+        "q": "What is your reschedule or cancellation policy?",
+        "a": "You can reschedule free of charge up to 24 hours before your session via email or WhatsApp. Cancellations within 12 hours may incur a 50% fee."
+      }
+    ]
+  }
+]

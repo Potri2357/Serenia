@@ -1,0 +1,34 @@
+[
+  {
+    "id": "g1",
+    "title": "Morning light in the Adyar treatment room",
+    "category": "Sanctuary",
+    "src": "/images/hero-sanctuary.jpg",
+    "alt": "Sunlit Reiki sanctuary room with linen curtains, wooden treatment table, and eucalyptus",
+    "credit": "Serenia Studio Archive"
+  },
+  {
+    "id": "g2",
+    "title": "Anaya Sundaram in the studio",
+    "category": "Practitioner",
+    "src": "/images/healer-anaya.jpg",
+    "alt": "Anaya Sundaram seated calmly in a sunlit studio wearing an ivory linen kurta",
+    "credit": "Serenia Studio Archive"
+  },
+  {
+    "id": "g3",
+    "title": "Brass singing bowl & herbal tea",
+    "category": "Rituals",
+    "src": "/images/session-singing-bowl.jpg",
+    "alt": "Hammered brass singing bowl, dried lavender, and ceramic cup of herbal tea on oak table",
+    "credit": "Serenia Studio Archive"
+  },
+  {
+    "id": "g4",
+    "title": "Quiet corner for distance healing",
+    "category": "Distance Space",
+    "src": "/images/distance-reiki.jpg",
+    "alt": "Minimalist meditation corner with linen floor cushion, beeswax candle, and selenite crystal",
+    "credit": "Serenia Studio Archive"
+  }
+]

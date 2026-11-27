@@ -1,0 +1,62 @@
+[
+  {
+    "id": "course-1",
+    "slug": "usui-reiki-level-1",
+    "level": "Level I · Shoden",
+    "title": "Reiki Level I: Self-Healing & Foundations",
+    "summary": "Learn the history of Usui Reiki, the five precepts, energy awareness, and daily self-healing hand positions.",
+    "duration": "Weekend Immersion (2 days · 10 hours)",
+    "format": "In-person in Chennai (max 6 students)",
+    "priceInr": 8500,
+    "priceUsd": 140,
+    "nextBatch": "13–14 December 2026",
+    "seatsLeft": 4,
+    "curriculum": [
+      "Origins and lineage of Usui Shiki Ryoho",
+      "Four traditional Level I attunements",
+      "Full 12-position self-treatment sequence",
+      "Grounding, energetic hygiene, and 21-day integration"
+    ],
+    "includes": "Printed manual, herbal refreshments, certificate of attunement, and 21-day WhatsApp practice circle."
+  },
+  {
+    "id": "course-2",
+    "slug": "usui-reiki-level-2",
+    "level": "Level II · Okuden",
+    "title": "Reiki Level II: Practitioner & Distance Healing",
+    "summary": "Deepen your practice with the three traditional Reiki symbols, emotional healing techniques, and distance sessions.",
+    "duration": "2 days · 12 hours",
+    "format": "In-person or Live Hybrid",
+    "priceInr": 12500,
+    "priceUsd": 195,
+    "nextBatch": "10–11 January 2027",
+    "seatsLeft": 5,
+    "curriculum": [
+      "Three sacred Reiki symbols and their ethical use",
+      "Practicing on friends, family, and clients",
+      "Sending distance Reiki across time and space",
+      "Creating a calm, trauma-informed session space"
+    ],
+    "includes": "Level II manual, guided practice swap, practitioner certificate, and mentorship call."
+  },
+  {
+    "id": "course-3",
+    "slug": "usui-reiki-master",
+    "level": "Level III · Shinpiden",
+    "title": "Reiki Master & Teacher Mentorship",
+    "summary": "A small-cohort apprenticeship for Level II practitioners ready to hold space professionally or pass attunements.",
+    "duration": "4 weeks (weekend live sessions + practicum)",
+    "format": "In-person · Adyar Sanctuary",
+    "priceInr": 24000,
+    "priceUsd": 360,
+    "nextBatch": "By application · February 2027",
+    "seatsLeft": 3,
+    "curriculum": [
+      "Master symbol integration and energetic ethics",
+      "How to pass Level I, II, and Master attunements",
+      "Structuring your own healing practice responsibly",
+      "Supervised client practicum and case reflections"
+    ],
+    "includes": "Master manual, 1:1 mentorship sessions with Anaya, and Master Teacher certification."
+  }
+]

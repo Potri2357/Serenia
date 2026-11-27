@@ -1,0 +1,114 @@
+[
+  {
+    "id": "svc-grounding",
+    "slug": "grounding-usui-reiki",
+    "name": "Grounding Usui Reiki",
+    "tagline": "Restorative full-body energy balancing for stress, tension, and nervous-system fatigue.",
+    "durationMinutes": 60,
+    "priceInr": 2400,
+    "priceUsd": 45,
+    "mode": "both",
+    "bufferBefore": 15,
+    "bufferAfter": 15,
+    "image": "/images/hero-sanctuary.jpg",
+    "featured": true,
+    "benefits": [
+      "Eases physical tension and racing thoughts",
+      "Supports deeper, more continuous sleep",
+      "Gentle, non-invasive, fully clothed session"
+    ],
+    "whatToExpect": "We begin with a 10-minute check-in over warm herbal tea (or video for distance clients). You then rest comfortably for 45 minutes while light, stationary hand placements—or non-touch hovering—invite deep parasympathetic stillness. We close with 5 minutes of quiet grounding.",
+    "whoItIsFor": "Ideal for first-time visitors, working professionals carrying chronic stress, and anyone seeking a calm reset without talk-heavy therapy.",
+    "faqs": [
+      {
+        "q": "Do I need to believe in Reiki for it to feel calming?",
+        "a": "Not at all. Most clients simply experience deep physical relaxation, similar to restorative breathwork or meditation."
+      },
+      {
+        "q": "Is touch required during an in-person session?",
+        "a": "No. Hand placements can be entirely non-touch a few inches above the body based on your comfort."
+      }
+    ]
+  },
+  {
+    "id": "svc-deep-sleep",
+    "slug": "deep-sleep-sound-reiki",
+    "name": "Deep Sleep & Sound Reiki",
+    "tagline": "Extended 75-minute Usui Reiki paired with Himalayan singing bowls for insomnia and burnout.",
+    "durationMinutes": 75,
+    "priceInr": 3200,
+    "priceUsd": 60,
+    "mode": "in_person",
+    "bufferBefore": 15,
+    "bufferAfter": 15,
+    "image": "/images/session-singing-bowl.jpg",
+    "featured": true,
+    "benefits": [
+      "Combines gentle Reiki with resonant brass singing bowls",
+      "Calms overactive mental chatter before bedtime",
+      "Includes a personalised evening wind-down ritual"
+    ],
+    "whatToExpect": "Held exclusively in our Adyar sanctuary, this 75-minute session opens with gentle breathwork and warm acoustic tones from hand-hammered singing bowls, followed by 50 minutes of unhurried Reiki focused on the head, heart, and solar plexus.",
+    "whoItIsFor": "Designed for anyone struggling with restless nights, burnout recovery, or sensory overload.",
+    "faqs": [
+      {
+        "q": "Is this session available online?",
+        "a": "Because acoustic resonance in the room is central to this session, it is offered in-person only in Chennai."
+      }
+    ]
+  },
+  {
+    "id": "svc-distance",
+    "slug": "distance-reiki-sanctuary",
+    "name": "Distance Reiki Sanctuary",
+    "tagline": "Live time-zone aware healing session via Google Meet or quiet audio from wherever you live.",
+    "durationMinutes": 45,
+    "priceInr": 1800,
+    "priceUsd": 38,
+    "mode": "distance",
+    "bufferBefore": 10,
+    "bufferAfter": 15,
+    "image": "/images/distance-reiki.jpg",
+    "featured": true,
+    "benefits": [
+      "Zero commute — rest in your own bed or quiet corner",
+      "Time-zone automatic scheduling for NRI & global clients",
+      "Includes written post-session reflection notes"
+    ],
+    "whatToExpect": "We meet for 10 minutes on video to set your intention, then you may turn off your camera and lie down comfortably while Anaya holds space for 30 minutes of distance Reiki. We close gently with 5 minutes of integration.",
+    "whoItIsFor": "Clients outside Chennai, frequent travellers, or those who prefer to rest directly in their own home.",
+    "faqs": [
+      {
+        "q": "How does distance Reiki work over video?",
+        "a": "In Usui Reiki Level II and Master practice, energy work is not bound by physical proximity. Clients report the same warmth, tingling, and deep calm as in-person visits."
+      }
+    ]
+  },
+  {
+    "id": "svc-chakra-alignment",
+    "slug": "emotional-clarity-alignment",
+    "name": "Emotional Clarity & Alignment",
+    "tagline": "90-minute deep-dive session for life transitions, grief, or creative blocks.",
+    "durationMinutes": 90,
+    "priceInr": 3800,
+    "priceUsd": 72,
+    "mode": "both",
+    "bufferBefore": 15,
+    "bufferAfter": 20,
+    "image": "/images/healer-anaya.jpg",
+    "featured": false,
+    "benefits": [
+      "Extended 20-minute intentional intake & closing reflection",
+      "Full-body chakra balancing and grounding",
+      "Follow-up journaling prompts sent by email"
+    ],
+    "whatToExpect": "Our longest 1:1 offering gives you unhurried space to talk through a transition before settling into 60 minutes of restorative Reiki.",
+    "whoItIsFor": "Helpful during career shifts, caregiving fatigue, bereavement, or emotional overwhelm.",
+    "faqs": [
+      {
+        "q": "Can I book this as my first session?",
+        "a": "Yes—many first-time clients choose 90 minutes when they want extra time to talk before resting."
+      }
+    ]
+  }
+]

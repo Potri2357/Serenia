@@ -1,0 +1,42 @@
+[
+  {
+    "id": "t1",
+    "name": "Meera R.",
+    "location": "Adyar, Chennai",
+    "sessionType": "Deep Sleep & Sound Reiki",
+    "mode": "in_person",
+    "quote": "I hadn't slept through the night in four months. After my second session with Anaya, my shoulders finally dropped and I slept eight hours straight."
+  },
+  {
+    "id": "t2",
+    "name": "Kavitha N.",
+    "location": "Singapore (Distance)",
+    "sessionType": "Distance Reiki Sanctuary",
+    "mode": "distance",
+    "quote": "I was sceptical about online energy work, yet twenty minutes in I felt the exact same warmth and quiet tears of relief as an in-person visit."
+  },
+  {
+    "id": "t3",
+    "name": "Arjun V.",
+    "location": "Besant Nagar, Chennai",
+    "sessionType": "Grounding Usui Reiki",
+    "mode": "in_person",
+    "quote": "Zero theatrics, zero pressure. Just a sunlit, calm room and an hour where my racing mind finally went quiet."
+  },
+  {
+    "id": "t4",
+    "name": "Divya S.",
+    "location": "London, UK (Distance)",
+    "sessionType": "Emotional Clarity & Alignment",
+    "mode": "distance",
+    "quote": "Booking in UK time was effortless. Anaya's check-in and gentle follow-up notes helped me navigate a very heavy family transition."
+  },
+  {
+    "id": "t5",
+    "name": "Priya M.",
+    "location": "Mylapore, Chennai",
+    "sessionType": "Reiki Level I Student",
+    "mode": "in_person",
+    "quote": "Learning Level I with only five other students felt intimate and grounded. Daily self-Reiki has become my favourite morning habit."
+  }
+]

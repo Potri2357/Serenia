@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #FBF8FC;
+  --color-surface: #FFFFFF;
+  --color-lavender: #D9CDF0;
+  --color-lavender-soft: #F3EEF9;
+  --color-mint: #CFEADF;
+  --color-peach: #FBDCCB;
+  --color-rose: #F6D3DE;
+  --color-primary: #5E479A;
+  --color-primary-hover: #4C3882;
+  --color-ink: #3B3450;
+  --color-muted: #6B6482;
+  --color-border: #E6DEF2;
+  --color-success: #3F8F6B;
+  --color-warning: #B7791F;
+  --color-danger: #B0446A;
+
+  --font-serif: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+
+  --radius-input: 14px;
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 10px 30px -10px rgba(94, 71, 154, 0.12), 0 4px 12px -4px rgba(59, 52, 80, 0.05);
+  --shadow-card: 0 18px 44px -16px rgba(94, 71, 154, 0.14), 0 2px 8px -2px rgba(59, 52, 80, 0.04);
+}
+
+:root {
+  color-scheme: light;
+  --background: #FBF8FC;
+  --surface: #FFFFFF;
+  --primary: #5E479A;
+  --ink: #3B3450;
+  --muted: #6B6482;
+  --border: #E6DEF2;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  background-color: #FBF8FC;
+  color: #3B3450;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: #FBF8FC;
+  color: #3B3450;
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Browser surfaces themed to the Serenia palette */
+::selection {
+  background-color: #D9CDF0;
+  color: #3B3450;
+}
+
+input,
+textarea,
+select {
+  caret-color: #5E479A;
+}
+
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid #5E479A;
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FBF8FC;
+}
+::-webkit-scrollbar-thumb {
+  background: #D9CDF0;
+  border-radius: 9999px;
+  border: 2px solid #FBF8FC;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B9A4E0;
+}
+
+/* Modal dialog scroll containment per modern-web-guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(59, 52, 80, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: #5E479A;
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+.container-serenia {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .container-serenia {
+    padding-inline: 24px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
